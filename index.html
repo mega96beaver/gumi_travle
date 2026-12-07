@@ -3,849 +3,709 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>구미 힐링 &amp; 찜질방 여행 계획서 | SAIKI EDITION</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard Webfont -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <title>구미 노숙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pk-dark: #132A2E;
-      --pk-teal: #1D3B3F;
-      --psychic-mint: #00D4B6;
-      --psychic-cyan: #38BDF8;
-      --jelly-cream: #FAF7F2;
-      --jelly-espresso: #4A2C2A;
-      --antenna-gold: #F59E0B;
-      --antenna-magenta: #EC4899;
+      --bg-base: #e9f0ee;
+      --card-bg: #ffffff;
+      --pk-dark: #102a27;
+      --pk-green: #163d37;
+      --pk-navy: #192b3a;
+      --psychic-mint: #00d2a8;
+      --psychic-blue: #38bdf8;
+      --jelly-cream: #f7f3ec;
+      --jelly-brown: #4a2c2a;
+      --limiter-gold: #f5b700;
+      --limiter-pink: #f43f5e;
+      --text-main: #132220;
+      --text-sub: #4b5e5a;
+      --border-ink: #102a27;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: #FAF7F2;
-      background-image: radial-gradient(rgba(19, 42, 46, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: #132A2E;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(rgba(16, 42, 39, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
     }
 
-    .pk-hero {
-      background: linear-gradient(135deg, #132A2E 0%, #1D3B3F 62%, #163338 100%);
-      box-shadow: 0 18px 36px -12px rgba(19, 42, 46, 0.35);
+    .container { max-width: 780px; margin: 0 auto; }
+
+    /* 상단 히어로 배너 (사이키 쿠스오 다크 틸/그린 & 제어장치 배지) */
+    .hero {
+      background: linear-gradient(145deg, var(--pk-green) 0%, var(--pk-dark) 60%, var(--pk-navy) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 26px;
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 0 12px 28px rgba(16, 42, 39, 0.22);
+      margin-bottom: 26px;
     }
 
-    .clean-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(19, 42, 46, 0.1);
-      box-shadow: 0 4px 20px -4px rgba(19, 42, 46, 0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    .hero-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .clean-card:hover {
-      border-color: rgba(0, 212, 182, 0.45);
-      box-shadow: 0 10px 28px -6px rgba(19, 42, 46, 0.1);
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    .aura-glow {
-      box-shadow: 0 0 0 1px rgba(0, 212, 182, 0.35), 0 8px 24px -6px rgba(0, 212, 182, 0.22);
+    .limiter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
     }
 
-    .progress-bar {
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .dot-gold {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--limiter-gold);
+      box-shadow: 0 0 6px var(--limiter-gold);
     }
 
-    /* Subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
+    .dot-pink {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--limiter-pink);
     }
-    ::-webkit-scrollbar-track {
-      background: #FAF7F2;
+
+    .hero-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--psychic-mint);
+      margin-bottom: 6px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1D3B3F;
-      border-radius: 9999px;
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
     }
+
+    .telepathy-box {
+      background: rgba(11, 29, 27, 0.72);
+      border: 1px solid rgba(0, 210, 168, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .telepathy-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .telepathy-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .telepathy-tag {
+      background: rgba(0, 210, 168, 0.16);
+      color: var(--psychic-mint);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .yare-text {
+      color: #64748b;
+      font-style: italic;
+      font-size: 11.5px;
+    }
+
+    .telepathy-msg {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* 섹션 공통 */
+    .section {
+      background: var(--card-bg);
+      border: 2px solid var(--border-ink);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: 4px 4px 0 rgba(16, 42, 39, 0.14);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--pk-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #d3e0dc;
+    }
+
+    .sync-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pk-green);
+      background: #dff5ef;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* 타임라인 */
+    .timeline { display: flex; flex-direction: column; gap: 11px; }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--jelly-cream);
+      border: 1.5px solid #e2d8c8;
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--pk-dark);
+      color: var(--psychic-mint);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-content h3 { font-size: 15px; font-weight: 700; color: var(--jelly-brown); margin-bottom: 2px; }
+    .step-content p { font-size: 13.5px; color: var(--text-sub); }
+
+    /* 장소 카드 3열 그리드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 24px; }
+    }
+
+    .info-card {
+      border: 1.8px solid #cbd9d4;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .info-card.highlight { border-color: var(--psychic-mint); background: #f2fbf8; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #dff3ee;
+      color: var(--pk-green);
+      margin-bottom: 8px;
+    }
+    .tag.gold { background: #fef3c7; color: #92400e; }
+
+    .info-card h3 { font-size: 16.5px; font-weight: 900; margin-bottom: 8px; color: var(--text-main); }
+    .info-card ul { list-style: none; font-size: 13px; color: var(--text-sub); margin-bottom: 16px; }
+    .info-card ul li { margin-bottom: 5px; padding-left: 13px; position: relative; }
+    .info-card ul li::before { content: "•"; position: absolute; left: 0; color: var(--psychic-mint); font-weight: 900; }
+
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--pk-dark);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .btn-link:hover { background: var(--pk-green); }
+
+    /* 투표 섹션 */
+    .voter-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--jelly-cream);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d8c8;
+    }
+    .voter-selector span { font-size: 13px; font-weight: 700; color: var(--jelly-brown); margin-right: 4px; }
+    .voter-btn {
+      border: 1.5px solid var(--pk-dark);
+      background: #ffffff;
+      color: var(--pk-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .voter-btn.active { background: var(--pk-dark); color: var(--psychic-mint); }
+
+    .poll-group { margin-bottom: 18px; }
+    .poll-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--pk-navy); }
+    .poll-option {
+      border: 1.8px solid #cbd9d4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .poll-option:hover { border-color: var(--psychic-mint); }
+    .poll-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .voters-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; position: relative; z-index: 1; }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pk-dark);
+      color: var(--psychic-mint);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .bar-bg {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: rgba(0, 210, 168, 0.15);
+      z-index: 0;
+      transition: width 0.25s ease;
+    }
+
+    /* 후보 추가 & 한줄 의견 */
+    .inline-form { display: flex; gap: 8px; margin-top: 10px; }
+    .inline-form input {
+      flex: 1;
+      border: 1.8px solid #cbd9d4;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .inline-form button {
+      background: var(--pk-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 15px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .inline-form button.brown { background: var(--jelly-brown); }
+
+    .comment-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-item {
+      background: #f4f7f6;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comment-item strong { color: var(--pk-green); margin-right: 6px; }
+    .del-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .footer-note { text-align: center; font-size: 12px; color: var(--text-sub); margin-top: 12px; }
   </style>
 </head>
-<body class="min-h-screen pb-16 selection:bg-[#00D4B6]/25 selection:text-[#132A2E]">
-
-  <!-- 상단 네비게이션 바 -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#132A2E]/10">
-    <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 font-bold text-[#132A2E] text-sm sm:text-base">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#132A2E] text-[#00D4B6] text-xs font-extrabold tracking-tighter shadow-sm">
-          PK
-        </span>
-        <span class="tracking-tight">GUMI TRIP PLANNER</span>
-        <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#EC4899]" title="제어장치 포인트"></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="#vote-section" class="px-3.5 py-1.5 rounded-full bg-[#132A2E] hover:bg-[#1D3B3F] text-[#00D4B6] text-xs font-bold transition shadow-sm">
-          🗳️ 실시간 투표
-        </a>
-        <button id="shareBtn" onclick="copyPageLink()" class="p-2 rounded-full bg-white hover:bg-[#132A2E]/5 border border-[#132A2E]/15 text-[#132A2E] transition" title="링크 복사">
-          <i data-lucide="share-2" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
-    <div id="toastMessage" class="px-4 py-2.5 rounded-full bg-[#132A2E] border border-[#00D4B6]/40 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
-      <span>✦</span>
-      <span>알림 메시지</span>
-    </div>
-  </div>
-
-  <!-- 메인 컨테이너 -->
-  <main class="max-w-2xl mx-auto px-4 pt-6 space-y-9">
-
-    <!-- 1. 히어로 배너 & 텔레파시 제안자 한마디 -->
-    <section class="rounded-3xl pk-hero text-white p-6 sm:p-8 relative overflow-hidden border border-[#00D4B6]/25">
-      <!-- 은은한 초능력 오라 배경 효과 -->
-      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#00D4B6]/15 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-20 w-56 h-56 rounded-full bg-[#38BDF8]/10 blur-3xl pointer-events-none"></div>
-
-      <!-- 우측 상단 미니 제어장치 뱃지 (골드/마젠타 극소 포인트) -->
-      <div class="hidden sm:flex items-center gap-1.5 absolute top-6 right-7 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-[11px] font-semibold text-white/90">
-        <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
-        <span>PK-01 // 제어장치 안정</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-[#EC4899]"></span>
-      </div>
-
-      <div class="relative z-10 space-y-5">
-        <!-- 컨셉 뱃지 3종 -->
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1 rounded-full bg-[#00D4B6]/15 border border-[#00D4B6]/40 text-[#00D4B6] text-xs font-bold">
-            🔥 숯가마 삼겹살
-          </span>
-          <span class="px-3 py-1 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-[#38BDF8] text-xs font-bold">
-            🎬 영화관 숙소
-          </span>
-          <span class="px-3 py-1 rounded-full bg-[#4A2C2A] border border-[#F59E0B]/40 text-[#FAF7F2] text-xs font-bold">
-            🍮 프랑스식 디저트
-          </span>
+<body>
+  <div class="container">
+    <!-- 상단 배너 -->
+    <header class="hero">
+      <div class="hero-top-bar">
+        <div class="badge-row">
+          <span class="badge">🔥 숯가마 삼겹살</span>
+          <span class="badge">🎬 영화관 숙소</span>
+          <span class="badge">🍮 프랑스식 디저트</span>
         </div>
-
-        <!-- 타이틀 -->
-        <div>
-          <p class="text-[11px] sm:text-xs font-bold tracking-widest text-[#00D4B6] uppercase mb-1.5">
-            TELEPATHY BRIEFING · YARE YARE, GUMI TRIP
-          </p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
-            🧳 구미 힐링 &amp; 찜질방 여행 계획서
-          </h1>
+        <div class="limiter-pill">
+          <span class="dot-gold"></span>
+          <span>PK-01 // 제어장치 안정</span>
+          <span class="dot-pink"></span>
         </div>
+      </div>
 
-        <!-- 제안자 한마디 (텔레파시 콜아웃 박스) -->
-        <div class="rounded-2xl bg-[#0D1E21]/85 backdrop-blur-md border border-[#00D4B6]/35 p-4 sm:p-5 aura-glow">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-2 text-xs font-bold text-[#00D4B6]">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#00D4B6]/15 text-[#00D4B6] text-[11px]">
-                <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-                텔레파시 수신
-              </span>
-              <span class="text-white/80">제안자 한마디</span>
-            </div>
-            <span class="text-[11px] font-medium text-white/45">야레야레...</span>
+      <div class="hero-sub">TELEPATHY BRIEFING · YARE YARE, GUMI TRIP</div>
+      <h1>🧳 구미 노숙</h1>
+
+      <div class="telepathy-box">
+        <div class="telepathy-header">
+          <div class="telepathy-left">
+            <span class="telepathy-tag">((•)) 텔레파시 수신</span>
+            <span>제안자 한마디</span>
           </div>
-          <p class="text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed">
-            "숙소가 신식이라 찜질방 감성은 살짝 아쉽지만, <strong class="text-[#00D4B6] font-bold">영화관</strong>도 있고 <strong class="text-[#00D4B6] font-bold">구미역 도보 10분</strong>이라 집에 갈 때 동선이 너무 좋음!<br class="hidden sm:inline" />
-            대신 찜질방은 제대로 된 숯가마(<strong class="text-[#38BDF8] font-bold">삼겹살 필수 🥩</strong>)로 가자. 어때? 의견 좀!"
-          </p>
+          <span class="yare-text">야레야레...</span>
+        </div>
+        <p class="telepathy-msg">"일정 정하자 투표 ㄱㄱ"</p>
+      </div>
+    </header>
+
+    <!-- 예상 타임라인 -->
+    <section class="section">
+      <h2 class="section-title"><span>🗓️ 예상 타임라인</span></h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>구미 도착 & 거하게 점심 식사</h3>
+            <p>구미역 도착 후 든든하게 첫 끼 해결</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>숙소 짐 보관 (금오서가)</h3>
+            <p>체크인 시간 맞으면 숙소에 짐 먼저 두고 이동</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>로테이션 샤워 ➡️ 확정 찜질방 & 삼겹살</h3>
+            <p>땀 빼고 숯가마 삼겹살 제대로 즐기기</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>카페 디저트 테이크아웃 (에끌로흐)</h3>
+            <p>찜방 끝나고 프랑스식 디저트 포장해서 숙소 복귀</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h3>숙소 영화관 감상 & 저녁/야식 배달</h3>
+            <p>디저트 먹고 배달 음식 시켜서 편하게 휴식</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 예상 타임라인 (5단계 스텝) -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-lg sm:text-xl font-extrabold text-[#132A2E] flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#132A2E] text-[#00D4B6] text-sm">🗓️</span>
-          <span>예상 타임라인</span>
-        </h2>
-        <span class="px-2.5 py-1 rounded-full bg-[#132A2E]/5 text-xs text-[#1D3B3F] font-bold">
-          핵심 동선 5단계
-        </span>
-      </div>
-
-      <div class="clean-card rounded-3xl p-5 sm:p-6">
-        <div class="relative pl-8 space-y-4 before:content-[''] before:absolute before:left-[13px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-[#00D4B6] before:via-[#38BDF8] before:to-[#4A2C2A]">
-          
-          <!-- Step 1 -->
-          <div class="relative">
-            <span class="absolute -left-8 top-2 w-7 h-7 rounded-full bg-[#132A2E] text-[#00D4B6] text-xs font-extrabold flex items-center justify-center ring-4 ring-white">1</span>
-            <div class="bg-[#FAF7F2] rounded-2xl p-3.5 border border-[#132A2E]/10">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-[#132A2E] text-sm sm:text-base">구미 도착 &amp; 거하게 점심 식사 🍚</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#00D4B6]/15 text-[#0F766E]">STEP 01</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-1">구미 도착 직후 든든하게 점심 식사로 여행 시작</p>
-            </div>
+    <!-- 확정 장소 3곳 -->
+    <section class="section">
+      <h2 class="section-title"><span>📍 구미 노숙 스팟</span></h2>
+      <div class="grid-3">
+        <div class="info-card">
+          <div>
+            <span class="tag">숙소 · 20만 원대</span>
+            <h3>🏠 금오서가</h3>
+            <ul>
+              <li>구미역 도보 10분 거리</li>
+              <li>방 2개, 신식 깔끔 인테리어</li>
+              <li><strong>숙소 내 영화관</strong> 구비</li>
+            </ul>
           </div>
+          <a class="btn-link" href="https://www.airbnb.co.kr/rooms/1545642316700886981?source_impression_id=p3_1795754894_P3k9_IXOOHgeaOOM" target="_blank" rel="noopener">에어비앤비 보기 ↗</a>
+        </div>
 
-          <!-- Step 2 -->
-          <div class="relative">
-            <span class="absolute -left-8 top-2 w-7 h-7 rounded-full bg-[#1D3B3F] text-[#38BDF8] text-xs font-extrabold flex items-center justify-center ring-4 ring-white">2</span>
-            <div class="bg-[#FAF7F2] rounded-2xl p-3.5 border border-[#132A2E]/10">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-[#132A2E] text-sm sm:text-base">숙소 짐 보관 — 금오서가 🧳</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#38BDF8]/15 text-[#0369A1]">구미역 10분</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-1">체크인 시간 맞으면 짐 먼저 두고 가볍게 이동</p>
-            </div>
+        <div class="info-card highlight">
+          <div>
+            <span class="tag gold">찜질방 확정 🥩</span>
+            <h3>🔥 확정 찜질방</h3>
+            <ul>
+              <li>찜질방 여기로 최종 확정!</li>
+              <li>로테이션 샤워 후 삼겹살 필수</li>
+              <li>위치·상세정보는 아래 지도 확인</li>
+            </ul>
           </div>
+          <a class="btn-link" href="https://naver.me/FeXRGHq9" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
+        </div>
 
-          <!-- Step 3 -->
-          <div class="relative">
-            <span class="absolute -left-8 top-2 w-7 h-7 rounded-full bg-[#00D4B6] text-[#132A2E] text-xs font-extrabold flex items-center justify-center ring-4 ring-white">3</span>
-            <div class="bg-[#F0FDFA] rounded-2xl p-3.5 border border-[#00D4B6]/35">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-[#132A2E] text-sm sm:text-base">찜질방 타임 🔥</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#132A2E] text-[#00D4B6]">MAIN</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#132A2E] mt-1">로테이션 샤워 ➡️ 숯가마 찜질 &amp; <strong class="text-[#0F766E] font-bold">삼겹살 구이 🥩</strong></p>
-            </div>
+        <div class="info-card">
+          <div>
+            <span class="tag">카페 · 용만 & 수연 희망</span>
+            <h3>☕ 에끌로흐</h3>
+            <ul>
+              <li>프랑스식 디저트 전문점</li>
+              <li>찜방 후 포장해서 숙소에서 섭취</li>
+              <li>당 충전용 디저트 코어</li>
+            </ul>
           </div>
-
-          <!-- Step 4 -->
-          <div class="relative">
-            <span class="absolute -left-8 top-2 w-7 h-7 rounded-full bg-[#4A2C2A] text-[#FAF7F2] text-xs font-extrabold flex items-center justify-center ring-4 ring-white">4</span>
-            <div class="bg-[#FAF7F2] rounded-2xl p-3.5 border border-[#4A2C2A]/15">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-[#132A2E] text-sm sm:text-base">카페 테이크아웃 — 에끌로흐 ☕</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#4A2C2A] text-[#FAF7F2]">디저트 포장</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-1">찜질방 끝나고 프랑스식 디저트 픽업 (커피젤리 대신 디저트 힐링)</p>
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="relative">
-            <span class="absolute -left-8 top-2 w-7 h-7 rounded-full bg-[#132A2E] text-[#38BDF8] text-xs font-extrabold flex items-center justify-center ring-4 ring-white">5</span>
-            <div class="bg-[#FAF7F2] rounded-2xl p-3.5 border border-[#132A2E]/10">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-[#132A2E] text-sm sm:text-base">숙소 복귀 &amp; 야식 배달 + 영화관 🎬</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#132A2E]/10 text-[#132A2E]">FINISH</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-1">숙소 영화관 감상하며 디저트 + 저녁/야식 배달 파티</p>
-            </div>
-          </div>
-
+          <a class="btn-link" href="https://map.naver.com/p/search/%EC%97%90%EB%81%8C%EB%A1%9C%ED%9D%90" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. 숙소 & 카페 카드 -->
-    <section class="space-y-4">
-      <h2 class="text-lg sm:text-xl font-extrabold text-[#132A2E] flex items-center gap-2 px-1">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#132A2E] text-[#38BDF8] text-sm">📍</span>
-        <span>숙소 &amp; 카페 정보</span>
+    <!-- 일정 투표 & 의견 -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>🗳️ 일정 정하자 투표</span>
+        <span class="sync-status" id="syncStatus">로컬 모드</span>
       </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- 숙소: 금오서가 -->
-        <div class="clean-card rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-[#132A2E] text-[#00D4B6] text-xs font-bold">🏠 숙소</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-[#00D4B6]/15 text-[#0F766E] text-xs font-bold">20만 원대</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#132A2E]">금오서가</h3>
-            <p class="text-xs text-[#1D3B3F]/65 font-medium mt-0.5">구미역 인근 · 깔끔한 신식 숙소</p>
+      <div class="voter-selector">
+        <span>내 이름 선택:</span>
+        <button class="voter-btn active" onclick="selectVoter('나', this)">나</button>
+        <button class="voter-btn" onclick="selectVoter('용만', this)">용만</button>
+        <button class="voter-btn" onclick="selectVoter('수연', this)">수연</button>
+      </div>
 
-            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-[#1D3B3F]">
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#00D4B6]/20 text-[#0F766E] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span><strong>구미역 도보 10분</strong> (복귀 동선 최고)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#00D4B6]/20 text-[#0F766E] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span><strong>숙소 내 영화관</strong> 구비 🎬</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#00D4B6]/20 text-[#0F766E] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span>방 2개 구성, 쾌적하고 신식 인테리어</span>
-              </li>
-            </ul>
-          </div>
-
-          <a href="https://www.airbnb.co.kr/rooms/1545642316700886981?source_impression_id=p3_1795754894_P3k9_IXOOHgeaOOM" target="_blank" rel="noopener noreferrer"
-             class="mt-5 w-full py-2.5 px-4 rounded-xl bg-[#132A2E] hover:bg-[#1D3B3F] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-            <span>에어비앤비 숙소 보기</span>
-            <i data-lucide="external-link" class="w-4 h-4 text-[#00D4B6]"></i>
-          </a>
-        </div>
-
-        <!-- 카페: 에끌로흐 (커피젤리 따뜻한 크림 & 에스프레소 톤) -->
-        <div class="clean-card rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-b from-white to-[#FAF7F2]">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-[#4A2C2A] text-[#FAF7F2] text-xs font-bold">🍮 카페</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-[#F59E0B]/15 text-[#B45309] text-xs font-bold">용만·수연 희망 ✨</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#132A2E]">에끌로흐</h3>
-            <p class="text-xs text-[#4A2C2A]/75 font-medium mt-0.5">구미 프랑스식 디저트 전문점</p>
-
-            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-[#1D3B3F]">
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#4A2C2A]/15 text-[#4A2C2A] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span><strong>프랑스식 디저트</strong> 전문 베이커리 🥐</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#4A2C2A]/15 text-[#4A2C2A] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span>찜질방 후 테이크아웃 포장 예정</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-4 h-4 rounded-full bg-[#4A2C2A]/15 text-[#4A2C2A] flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
-                <span>숙소 복귀 후 영화 보며 달달하게 휴식</span>
-              </li>
-            </ul>
-          </div>
-
-          <a href="https://map.naver.com/p/search/%EC%97%90%EB%81%8C%EB%A1%9C%ED%9D%90" target="_blank" rel="noopener noreferrer"
-             class="mt-5 w-full py-2.5 px-4 rounded-xl bg-[#4A2C2A] hover:bg-[#3A2220] text-[#FAF7F2] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-            <span>네이버지도 위치 보기</span>
-            <i data-lucide="map-pin" class="w-4 h-4 text-[#F59E0B]"></i>
-          </a>
+      <div class="poll-group">
+        <div class="poll-label">Q1. 가능한 날짜 / 일정 투표 (복수 선택 가능)</div>
+        <div id="dateOptionsList"></div>
+        <div class="inline-form">
+          <input type="text" id="newDateInput" placeholder="날짜 후보 추가 (예: 12/19(토)~20(일) 1박2일)" />
+          <button onclick="addDateOption()">날짜 추가</button>
         </div>
       </div>
+
+      <div class="poll-group">
+        <div class="poll-label">Q2. 숙소(금오서가) & 동선 어때?</div>
+        <div class="poll-option" onclick="togglePlanVote(0)">
+          <div class="bar-bg" id="bar-plan-0" style="width: 0%"></div>
+          <div class="poll-top">
+            <span>🙆‍♀️ 완전 찬성! 이대로 가자</span>
+            <span id="count-plan-0">0표</span>
+          </div>
+          <div class="voters-chips" id="chips-plan-0"></div>
+        </div>
+
+        <div class="poll-option" onclick="togglePlanVote(1)">
+          <div class="bar-bg" id="bar-plan-1" style="width: 0%"></div>
+          <div class="poll-top">
+            <span>💬 수정 의견 있음 (아래 한줄 의견 작성)</span>
+            <span id="count-plan-1">0표</span>
+          </div>
+          <div class="voters-chips" id="chips-plan-1"></div>
+        </div>
+      </div>
+
+      <div class="poll-label" style="margin-top: 18px;">💬 한줄 의견</div>
+      <div class="inline-form">
+        <input type="text" id="commentInput" placeholder="의견 남기기 (예: 토요일 오전 출발 ㄱㄱ / 야식은 치킨 어때?)" />
+        <button class="brown" onclick="addComment()">등록</button>
+      </div>
+      <div class="comment-list" id="commentList"></div>
     </section>
 
-    <!-- 4. 찜질방 후보 비교 카드 -->
-    <section class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-        <h2 class="text-lg sm:text-xl font-extrabold text-[#132A2E] flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#132A2E] text-[#00D4B6] text-sm">🔥</span>
-          <span>찜질방 후보 비교</span>
-        </h2>
-        <span class="px-3 py-1 rounded-full bg-[#132A2E] text-[#00D4B6] text-xs font-bold">
-          둘 다 삼겹살 판매 🥩
-        </span>
-      </div>
+    <p class="footer-note">야레야레... 빨리 일정이나 정하자고. · 구미 노숙</p>
+  </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- 후보 1: 천생산 숯가마 -->
-        <div class="clean-card rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-[#00D4B6]/15 text-[#0F766E] text-xs font-extrabold">후보 1</span>
-              <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#132A2E]/10 text-[#132A2E] text-xs font-semibold">
-                🚕 구미역 택시 20분
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#132A2E]">천생산 숯가마</h3>
-            <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-2 leading-relaxed">
-              구미역 기준 택시 약 <strong class="text-[#0F766E] font-bold">20분</strong> 거리로 이동 시간이 짧아 동선이 쾌적함. 숯가마 찜질 + 삼겹살 조합 가능!
-            </p>
-          </div>
-
-          <a href="https://blog.naver.com/j941207/224482215411" target="_blank" rel="noopener noreferrer"
-             class="mt-5 w-full py-2.5 px-4 rounded-xl bg-[#FAF7F2] hover:bg-[#00D4B6]/15 border border-[#132A2E]/15 text-[#132A2E] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-            <span>블로그 후기 보기</span>
-            <i data-lucide="external-link" class="w-4 h-4 text-[#0F766E]"></i>
-          </a>
-        </div>
-
-        <!-- 후보 2: 구미 장천 숯가마 -->
-        <div class="clean-card rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-[#38BDF8]/15 text-[#0369A1] text-xs font-extrabold">후보 2</span>
-              <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#132A2E]/10 text-[#132A2E] text-xs font-semibold">
-                🚕 구미역 택시 30분
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#132A2E]">구미 장천 숯가마</h3>
-            <p class="text-xs text-[#0369A1] font-bold mt-0.5">(참숯황토방)</p>
-            <p class="text-xs sm:text-sm text-[#1D3B3F]/80 mt-2 leading-relaxed">
-              구미역 기준 택시 약 <strong class="text-[#0369A1] font-bold">30분</strong> 거리. 참숯황토방 찜질 감성과 삼겹살 먹방을 제대로 즐길 수 있는 곳!
-            </p>
-          </div>
-
-          <a href="https://blog.naver.com/cocom213/224459961659" target="_blank" rel="noopener noreferrer"
-             class="mt-5 w-full py-2.5 px-4 rounded-xl bg-[#FAF7F2] hover:bg-[#38BDF8]/15 border border-[#132A2E]/15 text-[#132A2E] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-            <span>블로그 후기 보기</span>
-            <i data-lucide="external-link" class="w-4 h-4 text-[#0369A1]"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 실시간 투표 & 한줄 의견 보드 -->
-    <section id="vote-section" class="scroll-mt-20 space-y-4">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-lg sm:text-xl font-extrabold text-[#132A2E] flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#132A2E] text-[#00D4B6] text-sm">🗳️</span>
-          <span>실시간 투표 &amp; 한줄 의견</span>
-        </h2>
-        <span id="syncStatus" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E] bg-[#00D4B6]/15 border border-[#00D4B6]/35 px-3 py-1 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-[#00D4B6] animate-pulse"></span>
-          <span>자동 저장됨</span>
-        </span>
-      </div>
-
-      <div class="clean-card rounded-3xl p-5 sm:p-7 space-y-7">
-        
-        <!-- STEP 1: 참여자 이름 선택 -->
-        <div class="space-y-3">
-          <label class="block text-xs sm:text-sm font-bold text-[#132A2E]">
-            1️⃣ 먼저 본인을 선택하거나 이름을 적어주세요
-          </label>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="selectVoter('나')" data-voter="나"
-              class="voter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[#132A2E]/15 bg-white text-[#132A2E] transition">
-              🙋‍♀️ 나
-            </button>
-            <button type="button" onclick="selectVoter('용만')" data-voter="용만"
-              class="voter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[#132A2E]/15 bg-white text-[#132A2E] transition">
-              🧑 용만
-            </button>
-            <button type="button" onclick="selectVoter('수연')" data-voter="수연"
-              class="voter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[#132A2E]/15 bg-white text-[#132A2E] transition">
-              👩 수연
-            </button>
-            <div class="flex-1 min-w-[130px]">
-              <input id="customVoterInput" type="text" maxlength="10" placeholder="직접 이름 입력..."
-                oninput="handleCustomVoter(this.value)"
-                class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[#132A2E]/15 bg-[#FAF7F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00D4B6] transition" />
-            </div>
-          </div>
-          <p class="text-xs text-[#1D3B3F]/75">
-            현재 선택된 참여자: <strong id="currentVoterDisplay" class="text-[#0F766E] font-extrabold">나 님</strong>
-          </p>
-        </div>
-
-        <hr class="border-t border-[#132A2E]/10" />
-
-        <!-- STEP 2: 찜질방 선택 투표 -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#132A2E]">
-              2️⃣ 찜질방 어디로 갈까? (택 1)
-            </h3>
-            <span id="saunaTotalCount" class="px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#132A2E]/10 text-xs font-bold text-[#1D3B3F]">총 0표</span>
-          </div>
-
-          <div class="space-y-2.5" id="saunaOptionsContainer">
-            <!-- 옵션 1 -->
-            <button type="button" onclick="castSaunaVote('천생산 숯가마')"
-              class="w-full text-left p-3.5 rounded-2xl border border-[#132A2E]/15 bg-white hover:border-[#00D4B6] transition relative overflow-hidden">
-              <div id="bar-sauna-1" class="progress-bar absolute inset-y-0 left-0 bg-[#00D4B6]/15 w-0 pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between gap-2">
-                <div>
-                  <span class="font-bold text-[#132A2E] text-xs sm:text-sm">🔥 1. 천생산 숯가마</span>
-                  <span class="text-[11px] text-[#1D3B3F]/70 ml-1.5">(택시 20분 · 삼겹살)</span>
-                </div>
-                <span id="pct-sauna-1" class="text-xs font-extrabold text-[#0F766E]">0% (0명)</span>
-              </div>
-              <div id="voters-sauna-1" class="relative z-10 flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            </button>
-
-            <!-- 옵션 2 -->
-            <button type="button" onclick="castSaunaVote('구미 장천 숯가마')"
-              class="w-full text-left p-3.5 rounded-2xl border border-[#132A2E]/15 bg-white hover:border-[#38BDF8] transition relative overflow-hidden">
-              <div id="bar-sauna-2" class="progress-bar absolute inset-y-0 left-0 bg-[#38BDF8]/15 w-0 pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between gap-2">
-                <div>
-                  <span class="font-bold text-[#132A2E] text-xs sm:text-sm">🔥 2. 구미 장천 숯가마</span>
-                  <span class="text-[11px] text-[#1D3B3F]/70 ml-1.5">(택시 30분 · 참숯황토방)</span>
-                </div>
-                <span id="pct-sauna-2" class="text-xs font-extrabold text-[#0369A1]">0% (0명)</span>
-              </div>
-              <div id="voters-sauna-2" class="relative z-10 flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            </button>
-
-            <!-- 옵션 3 -->
-            <button type="button" onclick="castSaunaVote('둘 다 좋음')"
-              class="w-full text-left p-3.5 rounded-2xl border border-[#132A2E]/15 bg-white hover:border-[#4A2C2A]/40 transition relative overflow-hidden">
-              <div id="bar-sauna-3" class="progress-bar absolute inset-y-0 left-0 bg-[#4A2C2A]/10 w-0 pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between gap-2">
-                <div>
-                  <span class="font-bold text-[#132A2E] text-xs sm:text-sm">🥩 둘 다 좋음 (삼겹살만 있으면 OK)</span>
-                </div>
-                <span id="pct-sauna-3" class="text-xs font-extrabold text-[#4A2C2A]">0% (0명)</span>
-              </div>
-              <div id="voters-sauna-3" class="relative z-10 flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            </button>
-          </div>
-        </div>
-
-        <hr class="border-t border-[#132A2E]/10" />
-
-        <!-- STEP 3: 숙소 & 전체 동선 찬반 투표 -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#132A2E]">
-              3️⃣ 숙소(금오서가) &amp; 전체 동선 어때?
-            </h3>
-            <span id="planTotalCount" class="px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#132A2E]/10 text-xs font-bold text-[#1D3B3F]">총 0표</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- 찬성 -->
-            <button type="button" onclick="castPlanVote('찬성')"
-              class="text-left p-3.5 rounded-2xl border border-[#132A2E]/15 bg-white hover:border-[#00D4B6] transition relative overflow-hidden">
-              <div id="bar-plan-1" class="progress-bar absolute inset-y-0 left-0 bg-[#00D4B6]/15 w-0 pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="font-bold text-[#132A2E] text-xs sm:text-sm">🙆‍♀️ 완전 찬성!</span>
-                <span id="pct-plan-1" class="text-xs font-extrabold text-[#0F766E]">0명</span>
-              </div>
-              <div id="voters-plan-1" class="relative z-10 flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            </button>
-
-            <!-- 수정 의견 있음 -->
-            <button type="button" onclick="castPlanVote('수정 의견 있음')"
-              class="text-left p-3.5 rounded-2xl border border-[#132A2E]/15 bg-white hover:border-[#F59E0B] transition relative overflow-hidden">
-              <div id="bar-plan-2" class="progress-bar absolute inset-y-0 left-0 bg-[#F59E0B]/15 w-0 pointer-events-none"></div>
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="font-bold text-[#132A2E] text-xs sm:text-sm">💬 수정 의견 있음</span>
-                <span id="pct-plan-2" class="text-xs font-extrabold text-[#B45309]">0명</span>
-              </div>
-              <div id="voters-plan-2" class="relative z-10 flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            </button>
-          </div>
-        </div>
-
-        <hr class="border-t border-[#132A2E]/10" />
-
-        <!-- STEP 4: 실시간 한줄 의견 -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#132A2E] flex items-center gap-1.5">
-              <span>💬</span>
-              <span>한줄 의견 남기기</span>
-            </h3>
-            <span class="text-[11px] font-medium text-[#1D3B3F]/60">자유롭게 의견 추가</span>
-          </div>
-
-          <form id="commentForm" onsubmit="submitComment(event)" class="flex gap-2">
-            <input id="commentInput" type="text" maxlength="120" required
-              placeholder="예: 나 천생산 숯가마 콜! 저녁 야식은 치킨 어때?"
-              class="flex-1 px-4 py-3 rounded-xl text-xs sm:text-sm border border-[#132A2E]/15 bg-[#FAF7F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00D4B6] transition" />
-            <button type="submit"
-              class="px-5 py-3 rounded-xl bg-[#132A2E] hover:bg-[#1D3B3F] text-[#00D4B6] text-xs sm:text-sm font-bold shrink-0 transition">
-              등록
-            </button>
-          </form>
-
-          <!-- 의견 리스트 -->
-          <div id="commentsList" class="space-y-2.5 pt-2 max-h-80 overflow-y-auto pr-1">
-            <div class="text-center py-6 text-xs text-[#1D3B3F]/50">
-              아직 등록된 의견이 없어요. 첫 번째 의견을 남겨보세요!
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 푸터 -->
-  <footer class="max-w-2xl mx-auto px-4 mt-10 text-center text-xs text-[#1D3B3F]/60 space-y-1">
-    <p>PK ACADEMY EDITION · GUMI HEALING &amp; SAUNA TRIP</p>
-  </footer>
-
-  <!-- 앱 스크립트 (localStorage 기반 즉시 반응형 상태 관리) -->
   <script>
-    // Lucide 아이콘 초기화
-    lucide.createIcons();
+    // Firebase Realtime Database 주소를 쓰려면 아래 따옴표 안에 넣으세요 (끝 슬래시 제외)
+    const FIREBASE_URL = "여기에_FIREBASE_주소_붙여넣기";
 
-    const STORAGE_VOTES_KEY = "pk_gumi_votes_v1";
-    const STORAGE_COMMENTS_KEY = "pk_gumi_comments_v1";
-
-    // 전역 상태 ('나' 기본 선택 + '나' 동선 찬성 기본 반영)
-    let currentVoter = "나";
-    let votesMap = loadVotes();
-    let commentsList = loadComments();
-
-    function loadVotes() {
-      try {
-        const saved = localStorage.getItem(STORAGE_VOTES_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return {
-        "나": { name: "나", plan: "찬성", updatedAt: Date.now() }
-      };
-    }
-
-    function saveVotes() {
-      try {
-        localStorage.setItem(STORAGE_VOTES_KEY, JSON.stringify(votesMap));
-      } catch (e) {}
-    }
-
-    function loadComments() {
-      try {
-        const saved = localStorage.getItem(STORAGE_COMMENTS_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return [];
-    }
-
-    function saveComments() {
-      try {
-        localStorage.setItem(STORAGE_COMMENTS_KEY, JSON.stringify(commentsList));
-      } catch (e) {}
-    }
-
-    // 토스트 알림 함수
-    window.showToast = function(msg, emoji = "✦") {
-      const toast = document.getElementById("toast");
-      const toastMsg = document.getElementById("toastMessage");
-      toastMsg.innerHTML = `<span class="text-[#00D4B6]">${emoji}</span><span>${msg}</span>`;
-      toast.classList.remove("opacity-0", "translate-y-2");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-2");
-      }, 2500);
+    let currentVoter = '나';
+    let state = {
+      dates: [
+        { label: '이번 주 주말 (토~일)', voters: [] },
+        { label: '다음 주 주말 (토~일)', voters: [] }
+      ],
+      plan: [['나'], []],
+      comments: []
     };
 
-    // 페이지 링크 복사 (iframe 환경 호환 document.execCommand 사용)
-    window.copyPageLink = function() {
-      const url = window.location.href;
-      const tempInput = document.createElement("textarea");
-      tempInput.value = url;
-      tempInput.style.position = "fixed";
-      tempInput.style.left = "-9999px";
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        showToast("페이지 링크가 복사되었어요! 단톡방에 공유해 보세요.", "🔗");
-      } catch (err) {
-        showToast("주소창의 URL을 복사해 공유해 주세요.", "ℹ️");
-      }
-      document.body.removeChild(tempInput);
-    };
-
-    // 투표자 선택 (버튼 클릭)
-    window.selectVoter = function(name) {
+    function selectVoter(name, btn) {
       currentVoter = name;
-      document.getElementById("customVoterInput").value = "";
-      updateVoterUI();
-      showToast(`'${name}'님으로 선택되었어요.`, "✓");
-    };
-
-    // 투표자 직접 입력
-    window.handleCustomVoter = function(val) {
-      currentVoter = val.trim();
-      updateVoterUI();
-    };
-
-    function updateVoterUI() {
-      const display = document.getElementById("currentVoterDisplay");
-      if (currentVoter) {
-        display.textContent = `${currentVoter} 님`;
-      } else {
-        display.textContent = "선택 안 됨 (위에서 선택해 주세요)";
-      }
-
-      document.querySelectorAll(".voter-chip").forEach((btn) => {
-        if (btn.dataset.voter === currentVoter) {
-          btn.classList.remove("bg-white", "text-[#132A2E]", "border-[#132A2E]/15");
-          btn.classList.add("bg-[#132A2E]", "text-[#00D4B6]", "border-[#132A2E]");
-        } else {
-          btn.classList.add("bg-white", "text-[#132A2E]", "border-[#132A2E]/15");
-          btn.classList.remove("bg-[#132A2E]", "text-[#00D4B6]", "border-[#132A2E]");
-        }
-      });
+      document.querySelectorAll('.voter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
-    function ensureVoterSelected() {
-      if (!currentVoter) {
-        showToast("먼저 위에서 본인 이름(나, 용만, 수연 등)을 선택해 주세요!", "⚠️");
-        document.getElementById("customVoterInput").focus();
-        return false;
-      }
-      return true;
-    }
-
-    // 찜질방 투표 실행
-    window.castSaunaVote = function(choice) {
-      if (!ensureVoterSelected()) return;
-      if (!votesMap[currentVoter]) votesMap[currentVoter] = { name: currentVoter };
-      votesMap[currentVoter].sauna = choice;
-      votesMap[currentVoter].updatedAt = Date.now();
-      saveVotes();
-      renderVotes();
-      showToast(`${currentVoter}님: '${choice}' 투표 완료!`, "🔥");
-    };
-
-    // 숙소 & 동선 찬반 투표 실행
-    window.castPlanVote = function(choice) {
-      if (!ensureVoterSelected()) return;
-      if (!votesMap[currentVoter]) votesMap[currentVoter] = { name: currentVoter };
-      votesMap[currentVoter].plan = choice;
-      votesMap[currentVoter].updatedAt = Date.now();
-      saveVotes();
-      renderVotes();
-      showToast(`${currentVoter}님: 동선 '${choice}' 투표 완료!`, "🙆‍♀️");
-    };
-
-    // 한줄 의견 등록
-    window.submitComment = function(e) {
-      e.preventDefault();
-      if (!ensureVoterSelected()) return;
-
-      const input = document.getElementById("commentInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      input.value = "";
-      commentsList.push({
-        id: "c-" + Date.now(),
-        name: currentVoter,
-        text,
-        createdAt: Date.now()
-      });
-      saveComments();
-      renderComments();
-      showToast("의견이 등록되었어요!", "💬");
-    };
-
-    // 한줄 의견 삭제
-    window.deleteComment = function(commentId) {
-      commentsList = commentsList.filter(c => c.id !== commentId);
-      saveComments();
-      renderComments();
-      showToast("의견이 삭제되었어요.", "🗑️");
-    };
-
-    // 투표 결과 렌더링
-    function renderVotes() {
-      const votesList = Object.values(votesMap);
-      const saunaGroups = {
-        "천생산 숯가마": [],
-        "구미 장천 숯가마": [],
-        "둘 다 좋음": []
-      };
-      const planGroups = {
-        "찬성": [],
-        "수정 의견 있음": []
-      };
-
-      votesList.forEach((v) => {
-        if (v.sauna && saunaGroups[v.sauna]) {
-          saunaGroups[v.sauna].push(v.name);
-        }
-        if (v.plan && planGroups[v.plan]) {
-          planGroups[v.plan].push(v.name);
-        }
-      });
-
-      const totalSauna =
-        saunaGroups["천생산 숯가마"].length +
-        saunaGroups["구미 장천 숯가마"].length +
-        saunaGroups["둘 다 좋음"].length;
-
-      document.getElementById("saunaTotalCount").textContent = `총 ${totalSauna}표`;
-
-      const saunaKeys = ["천생산 숯가마", "구미 장천 숯가마", "둘 다 좋음"];
-      saunaKeys.forEach((key, idx) => {
-        const count = saunaGroups[key].length;
-        const pct = totalSauna > 0 ? Math.round((count / totalSauna) * 100) : 0;
-        const num = idx + 1;
-        document.getElementById(`bar-sauna-${num}`).style.width = `${pct}%`;
-        document.getElementById(`pct-sauna-${num}`).textContent = `${pct}% (${count}명)`;
-
-        const votersEl = document.getElementById(`voters-sauna-${num}`);
-        if (saunaGroups[key].length === 0) {
-          votersEl.innerHTML = `<span class="text-[11px] text-[#1D3B3F]/45">아직 투표자 없음</span>`;
-        } else {
-          votersEl.innerHTML = saunaGroups[key]
-            .map(name => `<span class="px-2.5 py-0.5 rounded-full bg-[#132A2E] text-[#00D4B6] text-[11px] font-bold">${escapeHtml(name)}</span>`)
-            .join("");
-        }
-      });
-
-      const totalPlan = planGroups["찬성"].length + planGroups["수정 의견 있음"].length;
-      document.getElementById("planTotalCount").textContent = `총 ${totalPlan}표`;
-
-      const planKeys = ["찬성", "수정 의견 있음"];
-      planKeys.forEach((key, idx) => {
-        const count = planGroups[key].length;
-        const pct = totalPlan > 0 ? Math.round((count / totalPlan) * 100) : 0;
-        const num = idx + 1;
-        document.getElementById(`bar-plan-${num}`).style.width = `${pct}%`;
-        document.getElementById(`pct-plan-${num}`).textContent = `${count}명`;
-
-        const votersEl = document.getElementById(`voters-plan-${num}`);
-        if (planGroups[key].length === 0) {
-          votersEl.innerHTML = `<span class="text-[11px] text-[#1D3B3F]/45">대기 중</span>`;
-        } else {
-          const badgeClass = num === 1
-            ? "bg-[#00D4B6]/20 text-[#0F766E]"
-            : "bg-[#F59E0B]/20 text-[#B45309]";
-          votersEl.innerHTML = planGroups[key]
-            .map(name => `<span class="px-2.5 py-0.5 rounded-full ${badgeClass} text-[11px] font-bold">${escapeHtml(name)}</span>`)
-            .join("");
-        }
-      });
-    }
-
-    // 한줄 의견 렌더링
-    function renderComments() {
-      const container = document.getElementById("commentsList");
-      if (!commentsList || commentsList.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-6 text-xs text-[#1D3B3F]/50">
-            아직 등록된 의견이 없어요. 첫 번째 의견을 남겨보세요!
-          </div>`;
+    async function loadState() {
+      if (!FIREBASE_URL.startsWith('http')) {
+        document.getElementById('syncStatus').textContent = '브라우저 저장 모드';
+        const saved = localStorage.getItem('gumi_nosuk_v1');
+        if (saved) state = JSON.parse(saved);
+        renderAll();
         return;
       }
+      try {
+        const res = await fetch(`${FIREBASE_URL}/gumiNosuk.json`);
+        const data = await res.json();
+        if (data) {
+          state = {
+            dates: data.dates || state.dates,
+            plan: [data.plan?.[0] || [], data.plan?.[1] || []],
+            comments: data.comments || []
+          };
+        } else {
+          await saveState();
+        }
+        document.getElementById('syncStatus').textContent = '● 실시간 동기화 중';
+      } catch (e) {
+        document.getElementById('syncStatus').textContent = '연결 확인 필요';
+      }
+      renderAll();
+    }
 
-      const sorted = [...commentsList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    async function saveState() {
+      renderAll();
+      if (!FIREBASE_URL.startsWith('http')) {
+        localStorage.setItem('gumi_nosuk_v1', JSON.stringify(state));
+        return;
+      }
+      document.getElementById('syncStatus').textContent = '저장 중...';
+      try {
+        await fetch(`${FIREBASE_URL}/gumiNosuk.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        document.getElementById('syncStatus').textContent = '● 저장 완료';
+      } catch (e) {
+        document.getElementById('syncStatus').textContent = '저장 실패';
+      }
+    }
 
-      container.innerHTML = sorted.map((c) => {
-        const timeStr = c.createdAt ? formatTime(c.createdAt) : "";
+    function toggleDateVote(idx) {
+      const voters = state.dates[idx].voters || [];
+      const pos = voters.indexOf(currentVoter);
+      if (pos > -1) voters.splice(pos, 1);
+      else voters.push(currentVoter);
+      state.dates[idx].voters = voters;
+      saveState();
+    }
+
+    function addDateOption() {
+      const input = document.getElementById('newDateInput');
+      const label = input.value.trim();
+      if (!label) return;
+      state.dates.push({ label, voters: [currentVoter] });
+      input.value = '';
+      saveState();
+    }
+
+    function togglePlanVote(idx) {
+      const list = state.plan[idx];
+      const pos = list.indexOf(currentVoter);
+      if (pos > -1) list.splice(pos, 1);
+      else list.push(currentVoter);
+      saveState();
+    }
+
+    function addComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.comments.unshift({ id: Date.now(), author: currentVoter, text });
+      input.value = '';
+      saveState();
+    }
+
+    function deleteComment(id) {
+      state.comments = state.comments.filter(c => c.id !== id);
+      saveState();
+    }
+
+    function renderAll() {
+      // 날짜 투표 렌더링
+      const totalDateVotes = state.dates.reduce((sum, d) => sum + (d.voters?.length || 0), 0);
+      const dateContainer = document.getElementById('dateOptionsList');
+      dateContainer.innerHTML = state.dates.map((d, idx) => {
+        const voters = d.voters || [];
+        const pct = totalDateVotes === 0 ? 0 : Math.round((voters.length / totalDateVotes) * 100);
         return `
-          <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#132A2E]/10 flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#132A2E] text-[#00D4B6] text-[11px] font-bold">${escapeHtml(c.name)}</span>
-                <span class="text-[11px] text-[#1D3B3F]/50">${timeStr}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#132A2E] font-medium leading-relaxed break-words">${escapeHtml(c.text)}</p>
+          <div class="poll-option" onclick="toggleDateVote(${idx})">
+            <div class="bar-bg" style="width: ${pct}%"></div>
+            <div class="poll-top">
+              <span>📅 ${d.label}</span>
+              <span>${voters.length}표</span>
             </div>
-            <button type="button" onclick="deleteComment('${c.id}')" title="삭제"
-              class="text-[#1D3B3F]/40 hover:text-[#132A2E] p-1 rounded-lg transition shrink-0">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+            <div class="voters-chips">
+              ${voters.map(v => `<span class="chip">${v}</span>`).join('')}
+            </div>
           </div>
         `;
-      }).join("");
+      }).join('');
 
-      lucide.createIcons();
+      // 동선 찬반 렌더링
+      const totalPlan = state.plan.reduce((sum, arr) => sum + arr.length, 0);
+      state.plan.forEach((arr, idx) => {
+        const pct = totalPlan === 0 ? 0 : Math.round((arr.length / totalPlan) * 100);
+        document.getElementById(`bar-plan-${idx}`).style.width = pct + '%';
+        document.getElementById(`count-plan-${idx}`).textContent = `${arr.length}표`;
+        document.getElementById(`chips-plan-${idx}`).innerHTML =
+          arr.map(v => `<span class="chip">${v}</span>`).join('');
+      });
+
+      // 한줄 의견 렌더링
+      document.getElementById('commentList').innerHTML = state.comments.map(c => `
+        <div class="comment-item">
+          <div><strong>${c.author}</strong> ${c.text}</div>
+          <button class="del-btn" onclick="deleteComment(${c.id})">삭제</button>
+        </div>
+      `).join('');
     }
 
-    function formatTime(ts) {
-      const d = new Date(ts);
-      const month = d.getMonth() + 1;
-      const day = d.getDate();
-      const hours = String(d.getHours()).padStart(2, "0");
-      const mins = String(d.getMinutes()).padStart(2, "0");
-      return `${month}/${day} ${hours}:${mins}`;
-    }
+    document.getElementById('newDateInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addDateOption();
+    });
+    document.getElementById('commentInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addComment();
+    });
 
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    // 초기 렌더링 실행
-    updateVoterUI();
-    renderVotes();
-    renderComments();
+    loadState();
+    setInterval(loadState, 8000);
   </script>
 </body>
 </html>

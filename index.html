@@ -319,6 +319,10 @@
       font-size: 13.5px;
       font-family: inherit;
     }
+    .inline-form input.nick-input {
+      flex: 0 0 120px;
+      min-width: 100px;
+    }
     .inline-form input:focus {
       outline: none;
       border-color: var(--bocchi-pink);
@@ -337,6 +341,7 @@
     .inline-form button.kita { background: var(--kita-red); }
     .inline-form button.naver { background: var(--naver-green); color: #ffffff; }
     .inline-form button.pink { background: var(--bocchi-pink); color: #ffffff; }
+    .inline-form button.yellow { background: var(--nijika-yellow); color: var(--starry-dark); }
 
     .submit-plan-btn {
       width: 100%;
@@ -426,15 +431,15 @@
     }
     .del-btn:hover { color: var(--kita-red); }
 
-    /* 영화 후보 리스트 스타일 */
-    .movie-list {
+    /* 후보 리스트 공통 스타일 (영화 & 밥집) */
+    .candidate-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-top: 6px;
     }
 
-    .movie-card {
+    .candidate-card {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -447,7 +452,12 @@
       box-shadow: 2.5px 2.5px 0 var(--ryo-blue);
     }
 
-    .movie-info {
+    .candidate-card.food {
+      background: #fffdf2;
+      box-shadow: 2.5px 2.5px 0 var(--nijika-yellow);
+    }
+
+    .candidate-info {
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -455,20 +465,20 @@
       min-width: 180px;
     }
 
-    .movie-title-row {
+    .candidate-title-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .movie-name {
+    .candidate-name {
       font-size: 15px;
       font-weight: 900;
       color: var(--starry-dark);
     }
 
-    .movie-by {
+    .candidate-by {
       font-size: 11.5px;
       font-weight: 700;
       color: #1d4ed8;
@@ -477,12 +487,17 @@
       border-radius: 999px;
     }
 
-    .movie-voters {
+    .candidate-by.food {
+      color: #854d0e;
+      background: #fef08a;
+    }
+
+    .candidate-voters {
       font-size: 12px;
       color: var(--text-sub);
     }
 
-    .movie-actions {
+    .candidate-actions {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -503,7 +518,7 @@
       color: #ffffff;
     }
 
-    .vote-movie-btn {
+    .vote-candidate-btn {
       background: #ffffff;
       border: 1.8px solid var(--starry-dark);
       color: var(--starry-dark);
@@ -513,9 +528,13 @@
       border-radius: 8px;
       cursor: pointer;
     }
-    .vote-movie-btn.voted {
+    .vote-candidate-btn.voted {
       background: var(--nijika-yellow);
       color: var(--starry-dark);
+    }
+    .vote-candidate-btn.voted.pink {
+      background: var(--bocchi-pink);
+      color: #ffffff;
     }
 
     .grid-3 {
@@ -527,6 +546,7 @@
     @media (max-width: 700px) {
       .grid-3 { grid-template-columns: 1fr; }
       .hero h1 { font-size: 24px; }
+      .inline-form input.nick-input { flex: 1 1 100%; }
     }
 
     .info-card {
@@ -651,10 +671,10 @@
       </div>
     </section>
 
-    <!-- 밤에 볼 영화 후보 섹션 -->
+    <!-- 작성자 선택 공통 바 + 밥집 추천 후보 -->
     <section class="section">
       <h2 class="section-title">
-        <span>🎬 밤에 볼 영화 후보</span>
+        <span>🍽️ 밥집 / 메뉴 추천 후보</span>
         <span class="sync-status" id="syncStatus">동기화 연결 중...</span>
       </h2>
 
@@ -666,12 +686,27 @@
       </div>
 
       <div class="inline-form">
+        <input type="text" id="foodInput" placeholder="식당 이름이나 메뉴 입력 (예: 구미역 짬뽕, 막창)" />
+        <button type="button" class="naver" onclick="searchNaverFood()">🔍 네이버 검색</button>
+        <button type="button" class="yellow" onclick="addFoodCandidate()">+ 후보 올리기</button>
+      </div>
+
+      <div class="candidate-list" id="foodList"></div>
+    </section>
+
+    <!-- 밤에 볼 영화 후보 섹션 -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>🎬 밤에 볼 영화 후보</span>
+      </h2>
+
+      <div class="inline-form">
         <input type="text" id="movieInput" placeholder="영화 제목 입력 (예: 봇치 더 록! 극장총집편)" />
         <button type="button" class="naver" onclick="searchNaverMovie()">🔍 네이버 검색</button>
         <button type="button" class="pink" onclick="addMovieCandidate()">+ 후보 올리기</button>
       </div>
 
-      <div class="movie-list" id="movieList"></div>
+      <div class="candidate-list" id="movieList"></div>
     </section>
 
     <!-- 동선 순서 정하기 섹션 -->
@@ -701,6 +736,7 @@
     <section class="section">
       <h2 class="section-title"><span>💬 한줄 의견</span></h2>
       <div class="inline-form" style="margin-bottom: 0;">
+        <input type="text" id="commentNickInput" class="nick-input" placeholder="닉네임" />
         <input type="text" id="commentInput" placeholder="의견 남기기" />
         <button class="kita" onclick="addComment()">등록</button>
       </div>
@@ -723,14 +759,15 @@
       "야식 먹기"
     ];
 
-    let currentVoter = '나';
+    let currentVoter = '자과';
     let workingItems = [...DEFAULT_ITEMS];
     let dragSrcIndex = null;
 
     let remoteState = {
       plans: [],
       comments: [],
-      movies: []
+      movies: [],
+      foods: []
     };
 
     function selectVoter(name, btn) {
@@ -826,7 +863,50 @@
       renderSortableList();
     }
 
-    /* 영화 검색 & 후보 추가/투표 */
+    /* 밥집 검색 & 후보 */
+    function searchNaverFood() {
+      const title = document.getElementById('foodInput').value.trim();
+      const query = title ? `구미 ${title}` : '구미역 맛집';
+      window.open(`https://search.naver.com/search.naver?query=${encodeURIComponent(query)}`, '_blank', 'noopener');
+    }
+
+    function addFoodCandidate() {
+      const input = document.getElementById('foodInput');
+      const title = input.value.trim();
+      if (!title) {
+        alert('식당 이름이나 메뉴를 입력해 주세요!');
+        return;
+      }
+      if (!Array.isArray(remoteState.foods)) remoteState.foods = [];
+      remoteState.foods.unshift({
+        id: Date.now(),
+        title,
+        author: currentVoter,
+        voters: [currentVoter]
+      });
+      input.value = '';
+      saveRemote();
+    }
+
+    function toggleFoodVote(id) {
+      const food = remoteState.foods.find(f => f.id === id);
+      if (!food) return;
+      if (!Array.isArray(food.voters)) food.voters = [];
+      const idx = food.voters.indexOf(currentVoter);
+      if (idx > -1) {
+        food.voters.splice(idx, 1);
+      } else {
+        food.voters.push(currentVoter);
+      }
+      saveRemote();
+    }
+
+    function deleteFood(id) {
+      remoteState.foods = remoteState.foods.filter(f => f.id !== id);
+      saveRemote();
+    }
+
+    /* 영화 검색 & 후보 */
     function searchNaverMovie() {
       const title = document.getElementById('movieInput').value.trim();
       const query = title ? `영화 ${title}` : '영화 추천';
@@ -840,6 +920,7 @@
         alert('영화 제목을 입력해 주세요!');
         return;
       }
+      if (!Array.isArray(remoteState.movies)) remoteState.movies = [];
       remoteState.movies.unshift({
         id: Date.now(),
         title,
@@ -874,6 +955,7 @@
         const saved = localStorage.getItem('gumi_nosuk_plans_v2');
         if (saved) remoteState = JSON.parse(saved);
         if (!remoteState.movies) remoteState.movies = [];
+        if (!remoteState.foods) remoteState.foods = [];
         renderSubmitted();
         return;
       }
@@ -884,7 +966,8 @@
           remoteState = {
             plans: data.plans || [],
             comments: data.comments || [],
-            movies: data.movies || []
+            movies: data.movies || [],
+            foods: data.foods || []
           };
         }
         document.getElementById('syncStatus').textContent = '● 실시간 동기화 중';
@@ -937,10 +1020,12 @@
     }
 
     function addComment() {
+      const nickInput = document.getElementById('commentNickInput');
       const input = document.getElementById('commentInput');
+      const author = nickInput.value.trim() || currentVoter;
       const text = input.value.trim();
       if (!text) return;
-      remoteState.comments.unshift({ id: Date.now(), author: currentVoter, text });
+      remoteState.comments.unshift({ id: Date.now(), author, text });
       input.value = '';
       saveRemote();
     }
@@ -951,6 +1036,38 @@
     }
 
     function renderSubmitted() {
+      /* 밥집 후보 렌더링 */
+      const foodContainer = document.getElementById('foodList');
+      if (!remoteState.foods || remoteState.foods.length === 0) {
+        foodContainer.innerHTML = `<p style="font-size:13px; color:#5c5466; text-align:center; padding:6px 0;">아직 올라온 밥집 후보가 없습니다. 식당이나 메뉴를 후보로 올려보세요!</p>`;
+      } else {
+        foodContainer.innerHTML = remoteState.foods.map(f => {
+          const voters = Array.isArray(f.voters) ? f.voters : [];
+          const hasVoted = voters.includes(currentVoter);
+          const naverUrl = `https://search.naver.com/search.naver?query=${encodeURIComponent('구미 ' + f.title)}`;
+          return `
+            <div class="candidate-card food">
+              <div class="candidate-info">
+                <div class="candidate-title-row">
+                  <span class="candidate-name">🍚 ${f.title}</span>
+                  <span class="candidate-by food">${f.author} 추천</span>
+                </div>
+                <div class="candidate-voters">
+                  ${voters.length > 0 ? `투표 (${voters.length}명): ${voters.join(', ')}` : '아직 투표 없음'}
+                </div>
+              </div>
+              <div class="candidate-actions">
+                <a class="naver-mini-btn" href="${naverUrl}" target="_blank" rel="noopener">네이버 정보 ↗</a>
+                <button class="vote-candidate-btn ${hasVoted ? 'voted pink' : ''}" onclick="toggleFoodVote(${f.id})">
+                  ${hasVoted ? '★ 투표됨' : '☆ 가고 싶음'}
+                </button>
+                <button class="del-btn" onclick="deleteFood(${f.id})">삭제</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       /* 영화 후보 렌더링 */
       const movieContainer = document.getElementById('movieList');
       if (!remoteState.movies || remoteState.movies.length === 0) {
@@ -961,19 +1078,19 @@
           const hasVoted = voters.includes(currentVoter);
           const naverUrl = `https://search.naver.com/search.naver?query=${encodeURIComponent('영화 ' + m.title)}`;
           return `
-            <div class="movie-card">
-              <div class="movie-info">
-                <div class="movie-title-row">
-                  <span class="movie-name">🎞️ ${m.title}</span>
-                  <span class="movie-by">${m.author} 추천</span>
+            <div class="candidate-card">
+              <div class="candidate-info">
+                <div class="candidate-title-row">
+                  <span class="candidate-name">🎞️ ${m.title}</span>
+                  <span class="candidate-by">${m.author} 추천</span>
                 </div>
-                <div class="movie-voters">
+                <div class="candidate-voters">
                   ${voters.length > 0 ? `투표 (${voters.length}명): ${voters.join(', ')}` : '아직 투표 없음'}
                 </div>
               </div>
-              <div class="movie-actions">
+              <div class="candidate-actions">
                 <a class="naver-mini-btn" href="${naverUrl}" target="_blank" rel="noopener">네이버 정보 ↗</a>
-                <button class="vote-movie-btn ${hasVoted ? 'voted' : ''}" onclick="toggleMovieVote(${m.id})">
+                <button class="vote-candidate-btn ${hasVoted ? 'voted' : ''}" onclick="toggleMovieVote(${m.id})">
                   ${hasVoted ? '★ 투표됨' : '☆ 보고 싶음'}
                 </button>
                 <button class="del-btn" onclick="deleteMovie(${m.id})">삭제</button>
@@ -1016,6 +1133,9 @@
       `).join('');
     }
 
+    document.getElementById('foodInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addFoodCandidate();
+    });
     document.getElementById('movieInput').addEventListener('keypress', e => {
       if (e.key === 'Enter') addMovieCandidate();
     });

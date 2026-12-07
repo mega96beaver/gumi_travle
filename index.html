@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>구미 노숙 (1/9~1/10) · 결속 밴드 에디션</title>
+  <title>구미 노숙 (1/9~1/10)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 봇치 더 록! 결속 밴드 & 라이브하우스 STARRY 팔레트 */
       --bg-base: #fff5f8;
       --card-bg: #ffffff;
       --starry-dark: #181824;
@@ -21,6 +20,7 @@
       --ryo-blue: #3b82f6;
       --ryo-light: #e0f2fe;
       --kita-red: #ff4d4d;
+      --naver-green: #03c75a;
       --text-main: #1f1b24;
       --text-sub: #5c5466;
       --border-ink: #181824;
@@ -40,7 +40,6 @@
 
     .container { max-width: 780px; margin: 0 auto; }
 
-    /* 상단 히어로 배너 (라이브하우스 STARRY & 결속 밴드) */
     .hero {
       background: linear-gradient(145deg, var(--starry-dark) 0%, var(--starry-deep) 65%, #2d1b2e 100%);
       color: #ffffff;
@@ -78,7 +77,6 @@
       color: #ffd1e1;
     }
 
-    /* 봇치 머리끈 큐브 배지 (블루 & 옐로우) */
     .cube-pill {
       display: inline-flex;
       align-items: center;
@@ -117,7 +115,6 @@
     .hero h1 {
       font-size: 28px;
       font-weight: 900;
-      margin-bottom: 18px;
       letter-spacing: -0.02em;
     }
 
@@ -125,51 +122,6 @@
       color: var(--bocchi-pink);
     }
 
-    .bocchi-box {
-      background: rgba(255, 107, 158, 0.12);
-      border: 1.5px solid rgba(255, 107, 158, 0.45);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-
-    .bocchi-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-
-    .bocchi-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #ffe4ee;
-    }
-
-    .bocchi-tag {
-      background: var(--bocchi-pink);
-      color: #181824;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .glitch-text {
-      color: #fda4af;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .bocchi-msg {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    /* 섹션 공통 */
     .section {
       background: var(--card-bg);
       border: 2.2px solid var(--border-ink);
@@ -203,7 +155,6 @@
       border-radius: 999px;
     }
 
-    /* 작성자 선택 바 */
     .voter-selector {
       display: flex;
       flex-wrap: wrap;
@@ -233,7 +184,6 @@
       box-shadow: 2px 2px 0 var(--starry-dark);
     }
 
-    /* 드래그 & 편집 가능한 일정 타임라인 */
     .builder-guide {
       font-size: 13px;
       color: var(--text-sub);
@@ -359,10 +309,10 @@
     }
     .remove-item-btn:hover { background: #fecdd3; }
 
-    /* 일정 추가 & 제출 버튼 */
-    .inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
+    .inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .inline-form input {
       flex: 1;
+      min-width: 180px;
       border: 1.8px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px 12px;
@@ -378,13 +328,15 @@
       color: #ffffff;
       border: 1.8px solid var(--starry-dark);
       border-radius: 10px;
-      padding: 0 15px;
+      padding: 10px 15px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
     }
     .inline-form button.kita { background: var(--kita-red); }
+    .inline-form button.naver { background: var(--naver-green); color: #ffffff; }
+    .inline-form button.pink { background: var(--bocchi-pink); color: #ffffff; }
 
     .submit-plan-btn {
       width: 100%;
@@ -401,7 +353,6 @@
     }
     .submit-plan-btn:hover { transform: translateY(-1px); }
 
-    /* 제출된 일정 의견 보드 */
     .submitted-plans {
       margin-top: 20px;
       display: flex;
@@ -475,7 +426,98 @@
     }
     .del-btn:hover { color: var(--kita-red); }
 
-    /* 장소 카드 3열 그리드 (료 블루 / 봇치 핑크 / 니지카 옐로우 포인트) */
+    /* 영화 후보 리스트 스타일 */
+    .movie-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .movie-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f5faff;
+      border: 1.8px solid var(--starry-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 2.5px 2.5px 0 var(--ryo-blue);
+    }
+
+    .movie-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .movie-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .movie-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--starry-dark);
+    }
+
+    .movie-by {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: var(--ryo-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .movie-voters {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .movie-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .naver-mini-btn {
+      text-decoration: none;
+      background: #ffffff;
+      border: 1.5px solid var(--naver-green);
+      color: #029e47;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .naver-mini-btn:hover {
+      background: var(--naver-green);
+      color: #ffffff;
+    }
+
+    .vote-movie-btn {
+      background: #ffffff;
+      border: 1.8px solid var(--starry-dark);
+      color: var(--starry-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .vote-movie-btn.voted {
+      background: var(--nijika-yellow);
+      color: var(--starry-dark);
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -531,7 +573,6 @@
     }
     .btn-link:hover { background: var(--bocchi-pink); color: var(--starry-dark); }
 
-    /* 한줄 의견 */
     .comment-list { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
     .comment-item {
       background: #fff9fb;
@@ -544,43 +585,28 @@
       align-items: center;
     }
     .comment-item strong { color: #be185d; margin-right: 6px; }
-
-    .footer-note { text-align: center; font-size: 12px; color: var(--text-sub); margin-top: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 상단 배너 -->
     <header class="hero">
       <div class="hero-top-bar">
         <div class="badge-row">
           <span class="badge date-fixed">📅 1/9(토) ~ 1/10(일) 확정</span>
-          <span class="badge">🔥 찜질방</span>
+          <span class="badge">🔥 숯가마 삼겹살</span>
           <span class="badge">🎬 영화관 숙소</span>
         </div>
         <div class="cube-pill">
           <span class="cube-blue"></span>
-          <span>KESSOKU // LIVE HOUSE STARRY</span>
+          <span>KESSOKU BAND</span>
           <span class="cube-yellow"></span>
         </div>
       </div>
 
-      <div class="hero-sub">KESSOKU BAND TOUR · 2027.01.09 — 01.10</div>
-      <h1>🎸 구미 <span>노숙</span></h1>
-
-      <div class="bocchi-box">
-        <div class="bocchi-header">
-          <div class="bocchi-left">
-            <span class="bocchi-tag">🎸 제안자 한마디</span>
-            <span>공지</span>
-          </div>
-          <span class="glitch-text">투표 ㄱㄱ</span>
-        </div>
-        <p class="bocchi-msg">"일정 한땀한땀 올려서 정해 봐 저장되니깐"</p>
-      </div>
+      <div class="hero-sub">2027.01.09 — 01.10</div>
+      <h1>구미 <span>노숙</span></h1>
     </header>
 
-    <!-- 확정 장소 3곳 -->
     <section class="section">
       <h2 class="section-title"><span>📍 구미 노숙 스팟 (1/9~1/10)</span></h2>
       <div class="grid-3">
@@ -602,9 +628,9 @@
             <span class="tag pink">찜질방 확정 🥩</span>
             <h3>🔥 확정 찜질방</h3>
             <ul>
-              <li>찜질방 여기로 최종 확정!</li>
-              <li>로테이션 샤워 후 삼겹살 필수</li>
-              <li>위치·상세정보는 아래 지도 확인</li>
+              <li>찜질방 여기로 최종 확정</li>
+              <li>로테이션 샤워 후 삼겹살</li>
+              <li>위치·상세정보 지도 확인</li>
             </ul>
           </div>
           <a class="btn-link" href="https://naver.me/FeXRGHq9" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
@@ -616,8 +642,8 @@
             <h3>☕ 에끌로흐</h3>
             <ul>
               <li>프랑스식 디저트 전문점</li>
-              <li>케이크 먹기 / 포장해 오기 후보</li>
-              <li>당 충전용 디저트 코어</li>
+              <li>케이크 먹기 / 포장 후보</li>
+              <li>숙소 간식 디저트</li>
             </ul>
           </div>
           <a class="btn-link" href="https://map.naver.com/p/search/%EC%97%90%EB%81%8C%EB%A1%9C%ED%9D%90" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
@@ -625,49 +651,61 @@
       </div>
     </section>
 
-    <!-- 드래그 순서 편집 & 의견 제출 -->
+    <!-- 밤에 볼 영화 후보 섹션 -->
     <section class="section">
       <h2 class="section-title">
-        <span>🧩 내 맘대로 동선 순서 짜기</span>
+        <span>🎬 밤에 볼 영화 후보</span>
         <span class="sync-status" id="syncStatus">동기화 연결 중...</span>
       </h2>
 
       <div class="voter-selector">
         <span>작성자 선택:</span>
-        <button class="voter-btn active" onclick="selectVoter('자과', this)">자과</button>
+        <button class="voter-btn active" onclick="selectVoter('나', this)">나</button>
         <button class="voter-btn" onclick="selectVoter('용만', this)">용만</button>
         <button class="voter-btn" onclick="selectVoter('수연', this)">수연</button>
       </div>
 
+      <div class="inline-form">
+        <input type="text" id="movieInput" placeholder="영화 제목 입력 (예: 봇치 더 록! 극장총집편)" />
+        <button type="button" class="naver" onclick="searchNaverMovie()">🔍 네이버 검색</button>
+        <button type="button" class="pink" onclick="addMovieCandidate()">+ 후보 올리기</button>
+      </div>
+
+      <div class="movie-list" id="movieList"></div>
+    </section>
+
+    <!-- 동선 순서 정하기 섹션 -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>🧩 동선 순서 정하기</span>
+      </h2>
+
       <div class="builder-guide">
-        <span>💡 블록을 <b>드래그</b>하거나 <b>▲▼</b>로 순서를 바꾸고, <b>✕</b>로 빼거나 새 일정을 추가하세요.</span>
+        <span>블록을 <b>드래그</b>하거나 <b>▲▼</b>로 순서를 바꾸고, <b>✕</b>로 빼거나 일정을 추가하세요.</span>
         <button class="reset-btn" onclick="resetDefaultItems()">기본 목록 초기화</button>
       </div>
 
       <div class="sortable-list" id="sortableList"></div>
 
       <div class="inline-form">
-        <input type="text" id="newStepInput" placeholder="새 일정 추가 (예: 구미역 인생네컷 찍기)" />
+        <input type="text" id="newStepInput" placeholder="새 일정 추가" />
         <button onclick="addStepItem()">+ 일정 추가</button>
       </div>
 
-      <button class="submit-plan-btn" onclick="submitMyPlan()">🎸 이 순서대로 내 일정안 의견 제출하기</button>
+      <button class="submit-plan-btn" onclick="submitMyPlan()">이 순서대로 일정안 제출</button>
 
-      <!-- 제출된 일정 의견 목록 -->
       <div class="submitted-plans" id="submittedPlans"></div>
     </section>
 
-    <!-- 한줄 의견 -->
+    <!-- 한줄 의견 섹션 -->
     <section class="section">
-      <h2 class="section-title"><span>💬 자유 한줄 의견</span></h2>
+      <h2 class="section-title"><span>💬 한줄 의견</span></h2>
       <div class="inline-form" style="margin-bottom: 0;">
-        <input type="text" id="commentInput" placeholder="추가 의견 남기기 (예: 토요일 몇 시 기차 탈까?)" />
+        <input type="text" id="commentInput" placeholder="의견 남기기" />
         <button class="kita" onclick="addComment()">등록</button>
       </div>
       <div class="comment-list" id="commentList"></div>
     </section>
-
-    <p class="footer-note"> 결속 밴드 구미 노숙</p>
   </div>
 
   <script>
@@ -691,13 +729,15 @@
 
     let remoteState = {
       plans: [],
-      comments: []
+      comments: [],
+      movies: []
     };
 
     function selectVoter(name, btn) {
       currentVoter = name;
       document.querySelectorAll('.voter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      renderSubmitted();
     }
 
     function renderSortableList() {
@@ -786,11 +826,54 @@
       renderSortableList();
     }
 
+    /* 영화 검색 & 후보 추가/투표 */
+    function searchNaverMovie() {
+      const title = document.getElementById('movieInput').value.trim();
+      const query = title ? `영화 ${title}` : '영화 추천';
+      window.open(`https://search.naver.com/search.naver?query=${encodeURIComponent(query)}`, '_blank', 'noopener');
+    }
+
+    function addMovieCandidate() {
+      const input = document.getElementById('movieInput');
+      const title = input.value.trim();
+      if (!title) {
+        alert('영화 제목을 입력해 주세요!');
+        return;
+      }
+      remoteState.movies.unshift({
+        id: Date.now(),
+        title,
+        author: currentVoter,
+        voters: [currentVoter]
+      });
+      input.value = '';
+      saveRemote();
+    }
+
+    function toggleMovieVote(id) {
+      const movie = remoteState.movies.find(m => m.id === id);
+      if (!movie) return;
+      if (!Array.isArray(movie.voters)) movie.voters = [];
+      const idx = movie.voters.indexOf(currentVoter);
+      if (idx > -1) {
+        movie.voters.splice(idx, 1);
+      } else {
+        movie.voters.push(currentVoter);
+      }
+      saveRemote();
+    }
+
+    function deleteMovie(id) {
+      remoteState.movies = remoteState.movies.filter(m => m.id !== id);
+      saveRemote();
+    }
+
     async function loadRemote() {
       if (!FIREBASE_URL.startsWith('http')) {
         document.getElementById('syncStatus').textContent = '브라우저 저장 모드';
         const saved = localStorage.getItem('gumi_nosuk_plans_v2');
         if (saved) remoteState = JSON.parse(saved);
+        if (!remoteState.movies) remoteState.movies = [];
         renderSubmitted();
         return;
       }
@@ -800,7 +883,8 @@
         if (data) {
           remoteState = {
             plans: data.plans || [],
-            comments: data.comments || []
+            comments: data.comments || [],
+            movies: data.movies || []
           };
         }
         document.getElementById('syncStatus').textContent = '● 실시간 동기화 중';
@@ -867,16 +951,49 @@
     }
 
     function renderSubmitted() {
+      /* 영화 후보 렌더링 */
+      const movieContainer = document.getElementById('movieList');
+      if (!remoteState.movies || remoteState.movies.length === 0) {
+        movieContainer.innerHTML = `<p style="font-size:13px; color:#5c5466; text-align:center; padding:6px 0;">아직 올라온 영화 후보가 없습니다. 제목을 입력하고 후보로 올려보세요!</p>`;
+      } else {
+        movieContainer.innerHTML = remoteState.movies.map(m => {
+          const voters = Array.isArray(m.voters) ? m.voters : [];
+          const hasVoted = voters.includes(currentVoter);
+          const naverUrl = `https://search.naver.com/search.naver?query=${encodeURIComponent('영화 ' + m.title)}`;
+          return `
+            <div class="movie-card">
+              <div class="movie-info">
+                <div class="movie-title-row">
+                  <span class="movie-name">🎞️ ${m.title}</span>
+                  <span class="movie-by">${m.author} 추천</span>
+                </div>
+                <div class="movie-voters">
+                  ${voters.length > 0 ? `투표 (${voters.length}명): ${voters.join(', ')}` : '아직 투표 없음'}
+                </div>
+              </div>
+              <div class="movie-actions">
+                <a class="naver-mini-btn" href="${naverUrl}" target="_blank" rel="noopener">네이버 정보 ↗</a>
+                <button class="vote-movie-btn ${hasVoted ? 'voted' : ''}" onclick="toggleMovieVote(${m.id})">
+                  ${hasVoted ? '★ 투표됨' : '☆ 보고 싶음'}
+                </button>
+                <button class="del-btn" onclick="deleteMovie(${m.id})">삭제</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* 제출된 일정안 렌더링 */
       const plansContainer = document.getElementById('submittedPlans');
       if (remoteState.plans.length === 0) {
-        plansContainer.innerHTML = `<p style="font-size:13px; color:#5c5466; text-align:center; padding:8px 0;">아직 제출된 일정안이 없습니다. 위에서 순서를 맞춘 뒤 제출해 보세요!</p>`;
+        plansContainer.innerHTML = `<p style="font-size:13px; color:#5c5466; text-align:center; padding:8px 0;">제출된 일정안이 없습니다.</p>`;
       } else {
         plansContainer.innerHTML = remoteState.plans.map(plan => `
           <div class="plan-card">
             <div class="plan-card-header">
               <div>
-                <span class="plan-author">🎸 ${plan.author}의 추천 동선</span>
-                <span class="plan-time">${plan.time} 제출</span>
+                <span class="plan-author">${plan.author}의 일정안</span>
+                <span class="plan-time">${plan.time}</span>
               </div>
               <button class="del-btn" onclick="deletePlan(${plan.id})">삭제</button>
             </div>
@@ -890,6 +1007,7 @@
         `).join('');
       }
 
+      /* 한줄 의견 렌더링 */
       document.getElementById('commentList').innerHTML = remoteState.comments.map(c => `
         <div class="comment-item">
           <div><strong>${c.author}</strong> ${c.text}</div>
@@ -898,6 +1016,9 @@
       `).join('');
     }
 
+    document.getElementById('movieInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addMovieCandidate();
+    });
     document.getElementById('newStepInput').addEventListener('keypress', e => {
       if (e.key === 'Enter') addStepItem();
     });

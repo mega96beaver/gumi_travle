@@ -163,4 +163,733 @@
 
     /* 섹션 공통 */
     .section {
-      background: var(--card-bg
+      background: var(--card-bg);
+      border: 2px solid var(--border-ink);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: 4px 4px 0 rgba(16, 42, 39, 0.14);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--pk-green);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #d3e0dc;
+    }
+
+    .sync-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pk-green);
+      background: #dff5ef;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* 작성자 선택 바 */
+    .voter-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--jelly-cream);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d8c8;
+    }
+    .voter-selector span { font-size: 13px; font-weight: 700; color: var(--jelly-brown); margin-right: 4px; }
+    .voter-btn {
+      border: 1.5px solid var(--pk-dark);
+      background: #ffffff;
+      color: var(--pk-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .voter-btn.active { background: var(--pk-dark); color: var(--psychic-mint); }
+
+    /* 드래그 & 편집 가능한 일정 타임라인 */
+    .builder-guide {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid #cbd9d4;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #f1f5f9; color: var(--text-main); }
+
+    .sortable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .drag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--jelly-cream);
+      border: 1.8px solid #d8ccb8;
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+
+    .drag-item:active { cursor: grabbing; }
+
+    .drag-item.dragging {
+      opacity: 0.55;
+      border-color: var(--psychic-mint);
+      background: #e6f7f3;
+      box-shadow: 0 6px 16px rgba(16, 42, 39, 0.15);
+    }
+
+    .drag-item.drag-over {
+      border-top: 3px solid var(--psychic-mint);
+    }
+
+    .drag-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .drag-handle {
+      color: #8c7a6b;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .step-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--pk-dark);
+      color: var(--psychic-mint);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--jelly-brown);
+      word-break: keep-all;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .move-btn {
+      background: #ffffff;
+      border: 1px solid #d5c7b2;
+      color: var(--jelly-brown);
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .move-btn:hover { background: #ede4d5; }
+
+    .remove-item-btn {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .remove-item-btn:hover { background: #fecaca; }
+
+    /* 일정 추가 & 제출 버튼 */
+    .inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
+    .inline-form input {
+      flex: 1;
+      border: 1.8px solid #cbd9d4;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .inline-form button {
+      background: var(--pk-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 15px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .inline-form button.brown { background: var(--jelly-brown); }
+
+    .submit-plan-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pk-green) 0%, var(--pk-dark) 100%);
+      color: var(--psychic-mint);
+      border: 2px solid var(--pk-dark);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 42, 39, 0.18);
+      transition: transform 0.1s;
+    }
+    .submit-plan-btn:hover { transform: translateY(-1px); }
+
+    /* 제출된 일정 의견 보드 */
+    .submitted-plans {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-card {
+      background: #f4f9f7;
+      border: 1.8px solid #bfe0d7;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .plan-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #bfe0d7;
+    }
+
+    .plan-author {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--pk-green);
+    }
+
+    .plan-time {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .plan-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .flow-chip {
+      background: #ffffff;
+      border: 1px solid #cbd9d4;
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .flow-chip b {
+      color: var(--pk-green);
+      margin-right: 3px;
+    }
+
+    .flow-arrow {
+      color: var(--psychic-mint);
+      font-weight: 900;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .del-btn:hover { color: #dc2626; }
+
+    /* 장소 카드 3열 그리드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 24px; }
+    }
+
+    .info-card {
+      border: 1.8px solid #cbd9d4;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .info-card.highlight { border-color: var(--psychic-mint); background: #f2fbf8; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #dff3ee;
+      color: var(--pk-green);
+      margin-bottom: 8px;
+    }
+    .tag.gold { background: #fef3c7; color: #92400e; }
+
+    .info-card h3 { font-size: 16.5px; font-weight: 900; margin-bottom: 8px; color: var(--text-main); }
+    .info-card ul { list-style: none; font-size: 13px; color: var(--text-sub); margin-bottom: 16px; }
+    .info-card ul li { margin-bottom: 5px; padding-left: 13px; position: relative; }
+    .info-card ul li::before { content: "•"; position: absolute; left: 0; color: var(--psychic-mint); font-weight: 900; }
+
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--pk-dark);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .btn-link:hover { background: var(--pk-green); }
+
+    /* 한줄 의견 */
+    .comment-list { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-item {
+      background: #f4f7f6;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comment-item strong { color: var(--pk-green); margin-right: 6px; }
+
+    .footer-note { text-align: center; font-size: 12px; color: var(--text-sub); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 배너 -->
+    <header class="hero">
+      <div class="hero-top-bar">
+        <div class="badge-row">
+          <span class="badge date-fixed">📅 1/9(토) ~ 1/10(일) 확정</span>
+          <span class="badge">🔥 숯가마 삼겹살</span>
+          <span class="badge">🎬 영화관 숙소</span>
+        </div>
+        <div class="limiter-pill">
+          <span class="dot-gold"></span>
+          <span>PK-01 // 제어장치 안정</span>
+          <span class="dot-pink"></span>
+        </div>
+      </div>
+
+      <div class="hero-sub">TELEPATHY BRIEFING · 2027.01.09 — 01.10</div>
+      <h1>🧳 구미 노숙</h1>
+
+      <div class="telepathy-box">
+        <div class="telepathy-header">
+          <div class="telepathy-left">
+            <span class="telepathy-tag">((•)) 텔레파시 수신</span>
+            <span>제안자 한마디</span>
+          </div>
+          <span class="yare-text">야레야레...</span>
+        </div>
+        <p class="telepathy-msg">"일정 순서 정하자! 아래에서 드래그로 순서 맞춰서 제출 ㄱㄱ"</p>
+      </div>
+    </header>
+
+    <!-- 확정 장소 3곳 -->
+    <section class="section">
+      <h2 class="section-title"><span>📍 구미 노숙 스팟 (1/9~1/10)</span></h2>
+      <div class="grid-3">
+        <div class="info-card">
+          <div>
+            <span class="tag">숙소 · 20만 원대</span>
+            <h3>🏠 금오서가</h3>
+            <ul>
+              <li>구미역 도보 10분 거리</li>
+              <li>방 2개, 신식 깔끔 인테리어</li>
+              <li><strong>숙소 내 영화관</strong> 구비</li>
+            </ul>
+          </div>
+          <a class="btn-link" href="https://www.airbnb.co.kr/rooms/1545642316700886981?source_impression_id=p3_1795754894_P3k9_IXOOHgeaOOM" target="_blank" rel="noopener">에어비앤비 보기 ↗</a>
+        </div>
+
+        <div class="info-card highlight">
+          <div>
+            <span class="tag gold">찜질방 확정 🥩</span>
+            <h3>🔥 확정 찜질방</h3>
+            <ul>
+              <li>찜질방 여기로 최종 확정!</li>
+              <li>로테이션 샤워 후 삼겹살 필수</li>
+              <li>위치·상세정보는 아래 지도 확인</li>
+            </ul>
+          </div>
+          <a class="btn-link" href="https://naver.me/FeXRGHq9" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <span class="tag">카페 · 용만 & 수연 희망</span>
+            <h3>☕ 에끌로흐</h3>
+            <ul>
+              <li>프랑스식 디저트 전문점</li>
+              <li>케이크 먹기 / 포장해 오기 후보</li>
+              <li>당 충전용 디저트 코어</li>
+            </ul>
+          </div>
+          <a class="btn-link" href="https://map.naver.com/p/search/%EC%97%90%EB%81%8C%EB%A1%9C%ED%9D%90" target="_blank" rel="noopener">네이버지도 보기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 드래그 순서 편집 & 의견 제출 -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>🧩 내 맘대로 동선 순서 짜기</span>
+        <span class="sync-status" id="syncStatus">브라우저 저장 모드</span>
+      </h2>
+
+      <div class="voter-selector">
+        <span>작성자 선택:</span>
+        <button class="voter-btn active" onclick="selectVoter('나', this)">나</button>
+        <button class="voter-btn" onclick="selectVoter('용만', this)">용만</button>
+        <button class="voter-btn" onclick="selectVoter('수연', this)">수연</button>
+      </div>
+
+      <div class="builder-guide">
+        <span>💡 블록을 <b>드래그</b>하거나 <b>▲▼</b>로 순서를 바꾸고, <b>✕</b>로 빼거나 새 일정을 추가하세요.</span>
+        <button class="reset-btn" onclick="resetDefaultItems()">기본 목록 초기화</button>
+      </div>
+
+      <div class="sortable-list" id="sortableList"></div>
+
+      <div class="inline-form">
+        <input type="text" id="newStepInput" placeholder="새 일정 추가 (예: 구미역 인생네컷 찍기)" />
+        <button onclick="addStepItem()">+ 일정 추가</button>
+      </div>
+
+      <button class="submit-plan-btn" onclick="submitMyPlan()">✅ 이 순서대로 내 일정안 의견 제출하기</button>
+
+      <!-- 제출된 일정 의견 목록 -->
+      <div class="submitted-plans" id="submittedPlans"></div>
+    </section>
+
+    <!-- 한줄 의견 -->
+    <section class="section">
+      <h2 class="section-title"><span>💬 자유 한줄 의견</span></h2>
+      <div class="inline-form" style="margin-bottom: 0;">
+        <input type="text" id="commentInput" placeholder="추가 의견 남기기 (예: 토요일 몇 시 기차 탈까?)" />
+        <button class="brown" onclick="addComment()">등록</button>
+      </div>
+      <div class="comment-list" id="commentList"></div>
+    </section>
+
+    <p class="footer-note">야레야레... 1월 9일 구미 노숙 준비 완료군. · 구미 노숙</p>
+  </div>
+
+  <script>
+    // Firebase Realtime Database 주소를 쓰려면 아래 따옴표 안에 넣으세요 (끝 슬래시 제외)
+    const FIREBASE_URL = "여기에_FIREBASE_주소_붙여넣기";
+
+    const DEFAULT_ITEMS = [
+      "역 도착",
+      "찜질방 가서 로테이션 샤워 후 몸 지지기",
+      "점심 맛있는 거 먹기",
+      "카페 가서 케이크 먹기",
+      "케이크 포장해 오기",
+      "시장 가기",
+      "숙소에 짐 풀기",
+      "숙소 가기",
+      "야식 먹기"
+    ];
+
+    let currentVoter = '나';
+    let workingItems = [...DEFAULT_ITEMS];
+    let dragSrcIndex = null;
+
+    let remoteState = {
+      plans: [],
+      comments: []
+    };
+
+    function selectVoter(name, btn) {
+      currentVoter = name;
+      document.querySelectorAll('.voter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // 드래그 앤 드롭 & 편집 리스트 렌더링
+    function renderSortableList() {
+      const listEl = document.getElementById('sortableList');
+      listEl.innerHTML = workingItems.map((text, idx) => `
+        <div class="drag-item"
+             draggable="true"
+             data-index="${idx}"
+             ondragstart="handleDragStart(event, ${idx})"
+             ondragover="handleDragOver(event, ${idx})"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event, ${idx})"
+             ondragend="handleDragEnd(event)">
+          <div class="drag-left">
+            <span class="drag-handle" title="드래그해서 이동">⋮⋮</span>
+            <span class="step-num">${idx + 1}</span>
+            <span class="item-title">${text}</span>
+          </div>
+          <div class="item-actions">
+            <button class="move-btn" title="위로" onclick="moveItem(${idx}, -1)">▲</button>
+            <button class="move-btn" title="아래로" onclick="moveItem(${idx}, 1)">▼</button>
+            <button class="remove-item-btn" title="목록에서 빼기" onclick="removeItem(${idx})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleDragStart(e, idx) {
+      dragSrcIndex = idx;
+      e.currentTarget.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleDragOver(e, idx) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      if (idx !== dragSrcIndex) {
+        e.currentTarget.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, dropIdx) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (dragSrcIndex === null || dragSrcIndex === dropIdx) return;
+      const moved = workingItems.splice(dragSrcIndex, 1)[0];
+      workingItems.splice(dropIdx, 0, moved);
+      dragSrcIndex = null;
+      renderSortableList();
+    }
+
+    function handleDragEnd(e) {
+      e.currentTarget.classList.remove('dragging');
+      document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('drag-over'));
+    }
+
+    function moveItem(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= workingItems.length) return;
+      const temp = workingItems[idx];
+      workingItems[idx] = workingItems[target];
+      workingItems[target] = temp;
+      renderSortableList();
+    }
+
+    function removeItem(idx) {
+      workingItems.splice(idx, 1);
+      renderSortableList();
+    }
+
+    function addStepItem() {
+      const input = document.getElementById('newStepInput');
+      const val = input.value.trim();
+      if (!val) return;
+      workingItems.push(val);
+      input.value = '';
+      renderSortableList();
+    }
+
+    function resetDefaultItems() {
+      workingItems = [...DEFAULT_ITEMS];
+      renderSortableList();
+    }
+
+    // 일정안 제출 & 서버/로컬 저장
+    async function loadRemote() {
+      if (!FIREBASE_URL.startsWith('http')) {
+        document.getElementById('syncStatus').textContent = '브라우저 저장 모드';
+        const saved = localStorage.getItem('gumi_nosuk_plans_v2');
+        if (saved) remoteState = JSON.parse(saved);
+        renderSubmitted();
+        return;
+      }
+      try {
+        const res = await fetch(`${FIREBASE_URL}/gumiNosukV2.json`);
+        const data = await res.json();
+        if (data) {
+          remoteState = {
+            plans: data.plans || [],
+            comments: data.comments || []
+          };
+        }
+        document.getElementById('syncStatus').textContent = '● 실시간 동기화 중';
+      } catch (e) {
+        document.getElementById('syncStatus').textContent = '연결 확인 필요';
+      }
+      renderSubmitted();
+    }
+
+    async function saveRemote() {
+      renderSubmitted();
+      if (!FIREBASE_URL.startsWith('http')) {
+        localStorage.setItem('gumi_nosuk_plans_v2', JSON.stringify(remoteState));
+        return;
+      }
+      document.getElementById('syncStatus').textContent = '저장 중...';
+      try {
+        await fetch(`${FIREBASE_URL}/gumiNosukV2.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(remoteState)
+        });
+        document.getElementById('syncStatus').textContent = '● 저장 완료';
+      } catch (e) {
+        document.getElementById('syncStatus').textContent = '저장 실패';
+      }
+    }
+
+    function submitMyPlan() {
+      if (workingItems.length === 0) {
+        alert('최소 1개 이상의 일정이 있어야 제출할 수 있어요!');
+        return;
+      }
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      // 같은 작성자가 이전에 낸 안이 있으면 최신안으로 교체
+      remoteState.plans = remoteState.plans.filter(p => p.author !== currentVoter);
+      remoteState.plans.unshift({
+        id: Date.now(),
+        author: currentVoter,
+        time: timeStr,
+        items: [...workingItems]
+      });
+      saveRemote();
+    }
+
+    function deletePlan(id) {
+      remoteState.plans = remoteState.plans.filter(p => p.id !== id);
+      saveRemote();
+    }
+
+    function addComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      remoteState.comments.unshift({ id: Date.now(), author: currentVoter, text });
+      input.value = '';
+      saveRemote();
+    }
+
+    function deleteComment(id) {
+      remoteState.comments = remoteState.comments.filter(c => c.id !== id);
+      saveRemote();
+    }
+
+    function renderSubmitted() {
+      const plansContainer = document.getElementById('submittedPlans');
+      if (remoteState.plans.length === 0) {
+        plansContainer.innerHTML = `<p style="font-size:13px; color:#64748b; text-align:center; padding:8px 0;">아직 제출된 일정안이 없습니다. 위에서 순서를 맞춘 뒤 제출해 보세요!</p>`;
+      } else {
+        plansContainer.innerHTML = remoteState.plans.map(plan => `
+          <div class="plan-card">
+            <div class="plan-card-header">
+              <div>
+                <span class="plan-author">📌 ${plan.author}의 추천 동선</span>
+                <span class="plan-time">${plan.time} 제출</span>
+              </div>
+              <button class="del-btn" onclick="deletePlan(${plan.id})">삭제</button>
+            </div>
+            <div class="plan-flow">
+              ${plan.items.map((step, i) => `
+                <span class="flow-chip"><b>${i + 1}.</b> ${step}</span>
+                ${i < plan.items.length - 1 ? '<span class="flow-arrow">→</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('commentList').innerHTML = remoteState.comments.map(c => `
+        <div class="comment-item">
+          <div><strong>${c.author}</strong> ${c.text}</div>
+          <button class="del-btn" onclick="deleteComment(${c.id})">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('newStepInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addStepItem();
+    });
+    document.getElementById('commentInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') addComment();
+    });
+
+    renderSortableList();
+    loadRemote();
+    setInterval(loadRemote, 8000);
+  </script>
+</body>
+</html>
